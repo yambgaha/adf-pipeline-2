@@ -80,11 +80,24 @@
 				"     skipDuplicateMapOutputs: true) ~> select1",
 				"select1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
+				"     partitionFileNames:[''],",
 				"     umask: 0022,",
 				"     preCommands: [],",
 				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> output"
+				"     skipDuplicateMapOutputs: true,",
+				"     mapColumn(",
+				"          customer_id,",
+				"          customer_name,",
+				"          order_id,",
+				"          city,",
+				"          order_date,",
+				"          product,",
+				"          quantity,",
+				"          unit_price,",
+				"          {Total Purchase}",
+				"     ),",
+				"     partitionBy('hash', 1)) ~> output"
 			]
 		}
 	}
